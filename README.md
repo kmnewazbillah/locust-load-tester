@@ -58,3 +58,37 @@ You can customize behavior using environment variables before starting Locust:
 - `plan.md`: Development roadmap and features.
 - `task.md`: Task tracking.
 - `artifacts/`: Generated run reports (ignored by git).
+
+## Deployment
+
+### Vercel (Serverless)
+
+You can deploy this app to Vercel, but with significant **limitations**:
+
+1. **Serverless Limits**: Vercel functions have a maximum execution time (e.g., 10s on Hobby, 60s on Pro).
+2. **Background Tasks**: Locust relies on background threads/greenlets to generate load. These will be frozen/killed when the HTTP request completes in a serverless environment.
+3. **Usage**: The Web UI will load, but running a sustained load test is **not recommended** or feasible on Vercel. It is best used here for viewing artifacts or very short sanity checks.
+
+**To Deploy**:
+1. Install Vercel CLI: `npm i -g vercel`
+2. Run `vercel` in the project root.
+
+### Docker (Recommended)
+
+For full load testing capabilities, deploy using Docker on a platform that supports long-running containers (e.g., Fly.io, Railway, AWS ECS, DigitalOcean).
+
+**Dockerfile**:
+```dockerfile
+FROM python:3.9-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+
+EXPOSE 8089
+
+CMD ["locust", "-f", "locustfile.py"]
+```
