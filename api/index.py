@@ -7,6 +7,7 @@ from locustfile import WebsiteUser
 
 # Create a Locust Environment with the user class
 env = Environment(user_classes=[WebsiteUser])
+env.create_local_runner()
 
 # Create the Web UI
 # Note: Vercel serverless functions are ephemeral. 
